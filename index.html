@@ -1,0 +1,752 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090719">
+<title>Nuestro pequeño universo ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap');
+
+:root {
+    --pink: #f5b5e5;
+    --purple: #c69bff;
+    --white: #fff7ff;
+    --bg: #090719;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#universe-bg {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -2;
+    background:
+        radial-gradient(ellipse at 20% 30%, #54216c 0%, transparent 42%),
+        radial-gradient(ellipse at 80% 60%, #30206c 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 100%, #431b55 0%, transparent 50%),
+        #080716;
+}
+
+.nebula {
+    position: absolute;
+    width: 75vw;
+    height: 75vw;
+    max-width: 800px;
+    max-height: 800px;
+    border-radius: 50%;
+    filter: blur(85px);
+    opacity: .25;
+    animation: nebula 24s ease-in-out infinite alternate;
+}
+
+.nebula.one {
+    background: #a13db7;
+    top: -30%;
+    left: -20%;
+}
+
+.nebula.two {
+    background: #4058c7;
+    bottom: -40%;
+    right: -20%;
+    animation-delay: -12s;
+}
+
+.nebula.three {
+    background: #d34b9b;
+    top: 35%;
+    left: 35%;
+    width: 35vw;
+    height: 35vw;
+    opacity: .13;
+    animation-duration: 30s;
+}
+
+@keyframes nebula {
+    from { transform: translate(-5%, -3%) scale(.9); }
+    to { transform: translate(10%, 8%) scale(1.15); }
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.background-star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 8px white;
+    animation: twinkle var(--duration) ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+.screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.04);
+    transition: opacity 1s ease, transform 1s ease, visibility 1s;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-size: 10px;
+    color: var(--pink);
+    margin-bottom: 22px;
+}
+
+h1, h2, .romantic-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+}
+
+.intro-title {
+    font-size: clamp(42px, 9vw, 75px);
+    line-height: 1;
+    background: linear-gradient(110deg, #fff, #f5b5e5, #c69bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 40px #dca4ff22;
+    margin-bottom: 24px;
+}
+
+.description {
+    color: #d5c7e9;
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 320px;
+    margin-bottom: 35px;
+}
+
+.glow-button {
+    padding: 15px 29px;
+    border-radius: 50px;
+    color: white;
+    border: 1px solid #e8b6ff88;
+    background: linear-gradient(120deg, #8b4fba88, #c15c9b88);
+    box-shadow: 0 0 30px #bd78ff33, inset 0 0 15px #ffffff10;
+    letter-spacing: 1px;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.glow-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 45px #ce8bff77;
+}
+
+.scroll-hint {
+    margin-top: 40px;
+    color: #9c8bb4;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.moon {
+    position: absolute;
+    top: 9%;
+    right: 12%;
+    font-size: 42px;
+    filter: drop-shadow(0 0 20px #f4c8ff);
+    animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
+}
+
+#galaxy-screen {
+    justify-content: flex-start;
+    padding-top: max(45px, 8vh);
+}
+
+.screen-title {
+    font-size: clamp(35px, 7vw, 55px);
+    color: #f5d6ff;
+    margin-bottom: 8px;
+}
+
+.screen-subtitle {
+    color: #c8b7dc;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.progress {
+    width: 160px;
+    height: 3px;
+    background: #ffffff20;
+    border-radius: 10px;
+    margin: 12px auto;
+    overflow: hidden;
+}
+
+#progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #c28cff, #ffaddb);
+    transition: width .5s;
+}
+
+#progress-text {
+    font-size: 11px;
+    color: #cdb3e5;
+}
+
+#star-map {
+    position: relative;
+    width: min(90vw, 480px);
+    height: min(54vh, 390px);
+    margin-top: 15px;
+}
+
+.interactive-star {
+    position: absolute;
+    background: none;
+    border: none;
+    color: #fff2bd;
+    font-size: var(--size);
+    text-shadow: 0 0 12px #fff, 0 0 30px #c28cff;
+    animation: starGlow var(--speed) ease-in-out infinite alternate;
+    transform: translate(-50%, -50%);
+    transition: .4s;
+    padding: 12px;
+}
+
+.interactive-star:hover {
+    transform: translate(-50%, -50%) scale(1.6);
+}
+
+.interactive-star.discovered {
+    color: #ffbce8;
+    text-shadow: 0 0 20px #ff79c9;
+}
+
+@keyframes starGlow {
+    from { opacity: .5; filter: brightness(.8); }
+    to { opacity: 1; filter: brightness(1.5); }
+}
+
+.orbit {
+    position: absolute;
+    border: 1px solid #c9a0ff20;
+    border-radius: 50%;
+    width: 100%;
+    height: 80%;
+    top: 10%;
+    left: 0;
+    transform: rotate(-20deg);
+    pointer-events: none;
+}
+
+.planet {
+    position: absolute;
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #f9b9e8, #9956bb 55%, #3b245f);
+    box-shadow: 0 0 25px #c783ff77;
+    top: 25%;
+    right: 10%;
+    animation: planetFloat 7s ease-in-out infinite;
+}
+
+@keyframes planetFloat {
+    50% { transform: translate(-18px, 20px); }
+}
+
+#message-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: #080516df;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    opacity: 0;
+    visibility: hidden;
+    transition: .5s;
+}
+
+#message-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.message-card {
+    width: 100%;
+    max-width: 370px;
+    padding: 40px 25px;
+    border: 1px solid #d6a5ff55;
+    background: linear-gradient(145deg, #30204cdd, #171029ee);
+    border-radius: 24px;
+    box-shadow: 0 0 70px #9b53cc22;
+    transform: translateY(20px);
+    transition: .5s;
+}
+
+#message-overlay.show .message-card {
+    transform: translateY(0);
+}
+
+.message-icon {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+#message-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    line-height: 1.35;
+    color: #ffe4fa;
+    margin-bottom: 30px;
+}
+
+.small-label {
+    color: #d5a9ee;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+#final-screen {
+    background: radial-gradient(ellipse at center, #492454cc, #0b071b 75%);
+}
+
+.final-heart {
+    font-size: 75px;
+    margin: 20px;
+    filter: drop-shadow(0 0 25px #ff7ec8);
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.18); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.12); }
+}
+
+.final-title {
+    font-size: clamp(42px, 8vw, 65px);
+    color: #ffd3ed;
+    margin-bottom: 18px;
+}
+
+.final-copy {
+    max-width: 350px;
+    color: #e4d1f0;
+    line-height: 1.9;
+    font-size: 15px;
+    font-weight: 300;
+}
+
+.signature {
+    color: #eab9ed;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    margin-top: 30px;
+}
+
+.shooting-star {
+    position: fixed;
+    width: 100px;
+    height: 1px;
+    background: linear-gradient(90deg, white, transparent);
+    transform: rotate(-35deg);
+    pointer-events: none;
+    animation: shoot 1.3s linear forwards;
+    z-index: -1;
+}
+
+@keyframes shoot {
+    from { opacity: 0; transform: translate(0,0) rotate(-35deg); }
+    20% { opacity: 1; }
+    to { opacity: 0; transform: translate(-350px,250px) rotate(-35deg); }
+}
+
+@media (max-height: 650px) {
+    #galaxy-screen { padding-top: 20px; }
+    #star-map { height: 43vh; }
+    .intro-title { font-size: 45px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+/* TRANSICIÓN SUAVE */
+#heart-transition {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at center, #241329 0%, #100817 60%, #05030a 100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 2.5s ease, visibility 2.5s ease;
+}
+
+#heart-transition.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.transition-message {
+    color: #fff0f6;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(24px, 5vw, 36px);
+    letter-spacing: 2px;
+    text-align: center;
+    padding: 20px;
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(5px);
+    transition:
+        opacity 2s ease 0.8s,
+        transform 2s ease 0.8s,
+        filter 2s ease 0.8s;
+}
+
+#heart-transition.active .transition-message {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+</style>
+</head>
+
+<body>
+
+<div id="universe-bg">
+    <div class="nebula one"></div>
+    <div class="nebula two"></div>
+    <div class="nebula three"></div>
+</div>
+
+<div id="stars"></div>
+
+<!-- PORTADA -->
+<section id="intro-screen" class="screen active">
+    <div class="moon">☾</div>
+
+    
+
+    <h1 class="intro-title">
+        Mi pequeño universo
+    </h1>
+
+    <p class="description">
+        Dicen que el universo es infinito...
+        pero hoy quiero enseñarte una pequeña parte
+        de lo que siento por ti.
+    </p>
+
+    <button class="glow-button" onclick="enterGalaxy()">
+        ENTRAR EN MI UNIVERSO ♡
+    </button>
+
+    
+</section>
+
+<!-- MAPA DE ESTRELLAS -->
+<section id="galaxy-screen" class="screen">
+    <p class="eyebrow">Capítulo I · El cielo</p>
+
+    <h2 class="screen-title">Mis estrellas</h2>
+
+    <p class="screen-subtitle">
+        Cada estrella tiene algo que decirte...
+    </p>
+
+    <div class="progress">
+        <div id="progress-bar"></div>
+    </div>
+
+    <p id="progress-text">0 de 8 estrellas descubiertas</p>
+
+    <div id="star-map">
+        <div class="orbit"></div>
+        <div class="planet"></div>
+    </div>
+
+    <p class="description" style="margin-top:15px">
+        Toca las estrellas que encuentres ✨
+    </p>
+</section>
+
+<!-- MENSAJES -->
+<div id="message-overlay">
+    <div class="message-card">
+        <p class="small-label">UN MENSAJE PARA TI</p>
+        <div class="message-icon">✧</div>
+        <p id="message-text"></p>
+        <button class="glow-button" onclick="closeMessage()">
+            CONTINUAR EXPLORANDO
+        </button>
+    </div>
+</div>
+
+<!-- FINAL -->
+<section id="final-screen" class="screen">
+    <p class="eyebrow">Capítulo final · Mi estrella favorita</p>
+
+    <div class="final-heart">❤️</div>
+
+    <h2 class="final-title">Eres tú.</h2>
+
+    <p class="final-copy">
+        De todos los universos posibles,
+        de todas las estrellas que existen
+        y de todos los caminos que podría haber tomado...
+        <br><br>
+        Me quedaría contigo una y otra vez.
+        <br><br>
+        Porque mi lugar favorito no está en el espacio.
+        Está a tu lado.
+    </p>
+
+    <p class="signature">Te quiero muchísimo. ♡</p>
+</section>
+
+
+<script>
+/* =================================
+   1. CONFIGURACIÓN DE MENSAJES
+================================= */
+
+const messages = [
+    "Entre tantas personas, qué suerte haber coincidido contigo.",
+    "Si pudiera elegir dónde estar, sería siempre a tu lado.",
+    "Eres mi casualidad favorita.",
+    "No necesito mirar las estrellas cuando te tengo a ti.",
+    "Ojalá pudieras verte a través de mis ojos, aunque solo fuera un instante, para que entendieras lo increíble que eres",
+    "Tienes esa forma de hacer que un día normal se convierta en uno que me apetece recordar",
+    "Hay millones de lugares bonitos, pero ninguno como estar contigo.",
+    "Entre tantísimas estrellas, si tuviera que quedarme con una, no tendría que buscar demasiado. Serías tú, Ainhoa"
+];
+
+/* =================================
+   2. CREAR ESTRELLAS DE FONDO
+================================= */
+
+const starsContainer = document.getElementById("stars");
+
+for (let i = 0; i < 150; i++) {
+    const star = document.createElement("div");
+
+    star.className = "background-star";
+
+    const size = Math.random() * 2.5 + 0.5;
+
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.setProperty(
+        "--duration",
+        (Math.random() * 3 + 2) + "s"
+    );
+
+    star.style.animationDelay = Math.random() * 4 + "s";
+
+    starsContainer.appendChild(star);
+}
+
+/* =================================
+   3. CAMBIAR DE PANTALLA
+================================= */
+
+function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+}
+
+function enterGalaxy() {
+    showScreen("galaxy-screen");
+    createShootingStar();
+}
+
+/* =================================
+   4. CREAR MAPA INTERACTIVO
+================================= */
+
+const positions = [
+    [15, 20],
+    [50, 10],
+    [82, 25],
+    [30, 43],
+    [70, 50],
+    [12, 72],
+    [48, 82],
+    [85, 78]
+];
+
+const starMap = document.getElementById("star-map");
+const discovered = new Set();
+
+positions.forEach((position, index) => {
+    const star = document.createElement("button");
+
+    star.className = "interactive-star";
+    star.innerHTML = index % 2 === 0 ? "✦" : "✧";
+
+    star.style.left = position[0] + "%";
+    star.style.top = position[1] + "%";
+    star.style.setProperty("--size", (22 + Math.random() * 12) + "px");
+    star.style.setProperty("--speed", (1.5 + Math.random() * 2) + "s");
+
+    star.setAttribute("aria-label", "Descubrir estrella " + (index + 1));
+
+    star.addEventListener("click", () => discoverStar(index, star));
+
+    starMap.appendChild(star);
+});
+
+/* =================================
+   5. DESCUBRIR MENSAJES
+================================= */
+
+function discoverStar(index, star) {
+    if (discovered.has(index)) return;
+
+    discovered.add(index);
+
+    star.classList.add("discovered");
+
+    document.getElementById("message-text").textContent =
+        messages[index];
+
+    document.getElementById("message-overlay").classList.add("show");
+
+    updateProgress();
+}
+
+function updateProgress() {
+    const count = discovered.size;
+    const total = messages.length;
+
+    document.getElementById("progress-text").textContent =
+        count + " de " + total + " estrellas descubiertas";
+
+    document.getElementById("progress-bar").style.width =
+        (count / total * 100) + "%";
+}
+
+/* =================================
+   6. CERRAR MENSAJES
+================================= */
+
+function closeMessage() {
+    document.getElementById("message-overlay").classList.remove("show");
+
+    if (discovered.size === messages.length) {
+        setTimeout(() => {
+            const transition = document.createElement("div");
+            transition.id = "heart-transition";
+
+            transition.innerHTML = `
+                <div class="transition-message">
+                    Por último... tengo algo más para ti.
+                </div>
+            `;
+
+            document.body.appendChild(transition);
+
+            // Fundido de entrada
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    transition.classList.add("active");
+                });
+            });
+
+            // Tiempo para disfrutar de la frase
+            setTimeout(() => {
+                window.location.href = "corazon.html";
+            }, 5000);
+
+        }, 600);
+    }
+}
+
+/* =================================
+   7. ESTRELLAS FUGACES
+================================= */
+
+function createShootingStar() {
+    const shooting = document.createElement("div");
+
+    shooting.className = "shooting-star";
+    shooting.style.top = Math.random() * 60 + "%";
+    shooting.style.left = Math.random() * 90 + 10 + "%";
+
+    document.body.appendChild(shooting);
+
+    setTimeout(() => shooting.remove(), 1400);
+}
+
+setInterval(() => {
+    if (Math.random() > 0.45) {
+        createShootingStar();
+    }
+}, 5000);
+</script>
+
+</body>
+</html>
